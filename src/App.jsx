@@ -45,25 +45,26 @@
 // export default App;
 
 import { useState } from 'react';
-import NavTabs from './components/NavTabs';
 // import Employees from './components/Employees';
 import Tasks from './components/Tasks';
 import './styles.css';
 import { Employe } from './components/Employe';
 
-
 function App() {
-    const [activeTab, setActiveTab] = useState('employees');
 
     return (
         <div className="app">
-            <header>
-                <h1>Employee Management System</h1>
-                <NavTabs activeTab={activeTab} setActiveTab={setActiveTab} />
-            </header>
 
-            <main>
-           <Employe/><Tasks/>
+
+
+            <main className="container">
+                <table>
+                    <td><Tasks /></td>
+                    <td><Employe /></td>
+
+                </table>
+                <table></table>
+
             </main>
         </div>
     );

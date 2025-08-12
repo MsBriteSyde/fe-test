@@ -2,13 +2,14 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import '../styles.css';
 import { EmployeeForm } from './EmployeeForm';
-import { addEmployee, updateEmployee, deleteEmployee } from '../data';
+
+import { useNavigate } from 'react-router-dom';
 
 export const Employe = () => {
     const [employee, setEmployee] = useState([]);
 
     const getEmployeData = async () => {
-        const result = await fetch("https://jbethhof.codex-p4-2025.click/api/employee");
+        const result = await fetch("");
         const data = await result.json();
         setEmployee(data);
         console.log(data);
@@ -20,7 +21,6 @@ export const Employe = () => {
 
     return (
         <>
-            <h1>For adding and managing employees in a database</h1>
             <table className="table table-striped backgroundone" style={{ width: '100%' }}>
                 <thead>
                     <tr>
@@ -41,18 +41,19 @@ export const Employe = () => {
                     ))}
                 </tbody>
             </table>
-            <h2>Add New Employee</h2>
-            <div className="dropdown">
-                <button className="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown button
-                </button>
-                <ul className="dropdown-menu">
-                    <li><a className="dropdown-item" href="#tasks">Action</a></li>
-                    <li><a className="dropdown-item" href="#tasks">Another action</a></li>
-                    <li><a className="dropdown-item" href="#">Something else here</a></li>
+            <h1><EmployeeForm /></h1>
+
+            <div className="employee-list">
+                <h2>Employee List</h2>
+                <ul>
+                    {employee.map((employee) => (
+                        <li key={employee.employee_id}>
+                            {employee.name} - {employee.department} (Role: {employee.role})
+                        </li>
+                    ))}
                 </ul>
             </div>
- 
+
         </>
     );
 }
