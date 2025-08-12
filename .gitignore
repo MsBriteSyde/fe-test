@@ -1,0 +1,17 @@
+.env
+# Environment variables
+# Add your environment variables here
+# Example:
+# API_KEY=your_api_key_here
+# Ignore node_modules and build directories
+# Ignore node_modules and build directories
+# Ignore node_modules and build directories
+# Ignore node_modules and build directories
+node_modules
+dist
+
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea

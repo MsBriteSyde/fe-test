@@ -1,0 +1,17 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+
+    "module": "ESNext",
+    "target": "ESNext",
+    "jsx":"react-jsx",
+    "moduleResolution": "node",
+    "strict": false,
+    "allowJs": true,
+    "checkJs": false,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include":["src"]
+}
